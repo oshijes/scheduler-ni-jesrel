@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Scheduler</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Jesrel Scheduler</h1>
+            </div>
+            <div class="date-display">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <ul>
+                        <li class="nav-item active" data-tab="calendar">
+                            <i class="fas fa-calendar"></i>
+                            <span>Calendar</span>
+                        </li>
+                        <li class="nav-item" data-tab="schedule">
+                            <i class="fas fa-clock"></i>
+                            <span>Schedule</span>
+                        </li>
+                        <li class="nav-item" data-tab="todo">
+                            <i class="fas fa-tasks"></i>
+                            <span>To-Do List</span>
+                        </li>
+                        <li class="nav-item" data-tab="calls">
+                            <i class="fas fa-phone"></i>
+                            <span>Calls</span>
+                        </li>
+                        <li class="nav-item" data-tab="followup">
+                            <i class="fas fa-sync"></i>
+                            <span>Follow Up</span>
+                        </li>
+                        <li class="nav-item" data-tab="emails">
+                            <i class="fas fa-envelope"></i>
+                            <span>Emails</span>
+                        </li>
+                        <li class="nav-item" data-tab="meetings">
+                            <i class="fas fa-users"></i>
+                            <span>Meetings</span>
+                        </li>
+                        <li class="nav-item" data-tab="reminders">
+                            <i class="fas fa-bell"></i>
+                            <span>Reminders</span>
+                        </li>
+                        <li class="nav-item" data-tab="notes">
+                            <i class="fas fa-sticky-note"></i>
+                            <span>Notes</span>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="content-area">
+                <!-- Calendar View -->
+                <div id="calendar" class="tab-content active">
+                    <div class="calendar-header">
+                        <h2>Calendar</h2>
+                        <div class="calendar-controls">
+                            <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                            <span id="current-month-year">June 2023</span>
+                            <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-container">
+                        <div class="calendar-weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div id="calendar-dates" class="calendar-dates">
+                            <!-- Calendar dates will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule View -->
+                <div id="schedule" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Schedule</h2>
+                        <button class="add-btn" id="add-schedule-btn">Add Schedule</button>
+                    </div>
+                    <div class="schedule-list" id="schedule-list">
+                        <!-- Schedule items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- To-Do List View -->
+                <div id="todo" class="tab-content">
+                    <div class="tab-header">
+                        <h2>To-Do List</h2>
+                        <button class="add-btn" id="add-todo-btn">Add Task</button>
+                    </div>
+                    <div class="todo-list" id="todo-list">
+                        <!-- To-do items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Calls View -->
+                <div id="calls" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Calls</h2>
+                        <button class="add-btn" id="add-call-btn">Add Call</button>
+                    </div>
+                    <div class="calls-list" id="calls-list">
+                        <!-- Call items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Follow Up View -->
+                <div id="followup" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Follow Up</h2>
+                        <button class="add-btn" id="add-followup-btn">Add Follow Up</button>
+                    </div>
+                    <div class="followup-list" id="followup-list">
+                        <!-- Follow up items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Emails View -->
+                <div id="emails" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Emails</h2>
+                        <button class="add-btn" id="add-email-btn">Add Email</button>
+                    </div>
+                    <div class="emails-list" id="emails-list">
+                        <!-- Email items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Meetings View -->
+                <div id="meetings" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Meetings</h2>
+                        <button class="add-btn" id="add-meeting-btn">Add Meeting</button>
+                    </div>
+                    <div class="meetings-list" id="meetings-list">
+                        <!-- Meeting items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Reminders View -->
+                <div id="reminders" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Reminders</h2>
+                        <button class="add-btn" id="add-reminder-btn">Add Reminder</button>
+                    </div>
+                    <div class="reminders-list" id="reminders-list">
+                        <!-- Reminder items will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Notes View -->
+                <div id="notes" class="tab-content">
+                    <div class="tab-header">
+                        <h2>Notes</h2>
+                        <button class="add-btn" id="add-note-btn">Add Note</button>
+                    </div>
+                    <div class="notes-list" id="notes-list">
+                        <!-- Note items will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Items -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Item</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="item-form">
+                <div class="form-group">
+                    <label for="item-title">Title</label>
+                    <input type="text" id="item-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-description">Description</label>
+                    <textarea id="item-description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="item-date">Date</label>
+                    <input type="date" id="item-date">
+                </div>
+                <div class="form-group">
+                    <label for="item-time">Time</label>
+                    <input type="time" id="item-time">
+                </div>
+                <div class="form-group">
+                    <label for="item-category">Category</label>
+                    <select id="item-category">
+                        <option value="schedule">Schedule</option>
+                        <option value="todo">To-Do</option>
+                        <option value="calls">Calls</option>
+                        <option value="followup">Follow Up</option>
+                        <option value="emails">Emails</option>
+                        <option value="meetings">Meetings</option>
+                        <option value="reminders">Reminders</option>
+                        <option value="notes">Notes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="item-priority">Priority</label>
+                    <select id="item-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="save-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (compat style) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+
+    <!-- Your app logic -->
+    <script src="script.js"></script>
+</body>
+</html>
